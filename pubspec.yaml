@@ -1,0 +1,14 @@
+name: paystack_flutter_platform_interface
+description: A common platform interface for the paystack plugin.
+version: 0.0.1
+publish_to: "none"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.1.8
+
+environment:
+  sdk: '>=3.3.0 <4.0.0' 
+
+flutter:
