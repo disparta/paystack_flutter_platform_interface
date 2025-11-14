@@ -13,26 +13,39 @@ class MethodChannelPaystackSDK extends PaystackSDKPlatform {
   @override
   Future<bool> initialize(String publicKey, bool enableLogging) async {
     try {
-      final response = await methodChannel.invokeMethod<bool>('initialize',
-          {'publicKey': publicKey, 'enableLogging': enableLogging});
+      final response = await methodChannel.invokeMethod<bool>('initialize', {
+        'publicKey': publicKey,
+        'enableLogging': enableLogging,
+      });
 
       return response!;
     } on PlatformException catch (e) {
       throw PaystackException(
-          message: e.message!, code: e.code, details: e.details);
+        message: e.message!,
+        code: e.code,
+        details: e.details,
+      );
     }
   }
 
   @override
-  Future<TransactionResponse> launch(String accessCode) async {
+  Future<TransactionResponse> launch(Transaction transaction) async {
     try {
-      final response = await methodChannel.invokeMethod<Map<dynamic, dynamic>>(
-          'launch', {'accessCode': accessCode});
+      final response =
+          await methodChannel.invokeMethod<Map<dynamic, dynamic>>('launch', {
+        'accessCode': transaction.accessCode,
+        'email': transaction.email,
+        'amount': transaction.amount,
+        'reference': transaction.reference,
+      });
 
       return TransactionResponse.fromMap(response as Map<dynamic, dynamic>);
     } on PlatformException catch (e) {
       throw PaystackException(
-          message: e.message!, code: e.code, details: e.details);
+        message: e.message!,
+        code: e.code,
+        details: e.details,
+      );
     }
   }
 }

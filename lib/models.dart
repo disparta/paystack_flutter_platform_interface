@@ -25,3 +25,36 @@ class PaystackException implements Exception {
   @override
   String toString() => 'PaystackException: $message (code: $code)';
 }
+
+class Transaction {
+  final String email;
+
+  String? locale;
+  String? accessCode;
+  String? plan;
+  String? reference;
+  String? currency;
+  final int amount;
+
+  Transaction({
+    required this.email,
+    required this.reference,
+    required this.amount,
+    this.locale,
+    this.accessCode,
+    this.plan,
+    this.currency,
+  });
+
+  Map<String, dynamic> toMap() {
+    return {
+      "email": email,
+      "reference": reference,
+      "amount": amount,
+      "locale": locale,
+      "access_code": accessCode,
+      "plan": plan,
+      "currency": currency,
+    };
+  }
+}
