@@ -29,14 +29,11 @@ class MethodChannelPaystackSDK extends PaystackSDKPlatform {
   }
 
   @override
-  Future<TransactionResponse> launch(Transaction transaction) async {
+  Future<TransactionResponse> launch(String accessCode) async {
     try {
       final response =
           await methodChannel.invokeMethod<Map<dynamic, dynamic>>('launch', {
-        'accessCode': transaction.accessCode,
-        'email': transaction.email,
-        'amount': transaction.amount,
-        'reference': transaction.reference,
+        'accessCode': accessCode,
       });
 
       return TransactionResponse.fromMap(response as Map<dynamic, dynamic>);

@@ -26,7 +26,7 @@ abstract class PaystackSDKPlatform extends PlatformInterface {
   }
 
   /// Method defintion for launching payment UI
-  Future<TransactionResponse> launch(Transaction transaction) {
+  Future<TransactionResponse> launch(String accessCode) {
     throw UnimplementedError('launch() has not been implemented');
   }
 }
